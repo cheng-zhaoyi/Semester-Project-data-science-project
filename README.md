@@ -257,6 +257,7 @@ Semester-Project-data-science-project/
 ├── README.md
 ├── requirements.txt
 ├── cisc7204-class-f-team-01-code.ipynb
+├── Peer review improvement_Reproducibility.md
 │
 └── Project\_Documents/
     │
@@ -288,39 +289,104 @@ The directory contains the project figures and supporting documents. Raw dataset
 
 ## 9. Reproduction Instructions
 
+This section explains how to set up the Python environment, obtain the required datasets, and reproduce the data analysis and visualisations.
+
 ### Step 1. Install Python
 
-Python 3.10 or a compatible version is recommended.
+Install Python 3.10 or a compatible version.
+
+Jupyter Notebook is used to execute the project code.
 
 ### Step 2. Install Dependencies
 
-Run:
+Clone or download this repository and open a terminal in the project directory.
+
+Install the required Python libraries using:
 
 ```bash
-
 pip install -r requirements.txt
-
 ```
 
-### Step 3. Obtain the Data
+The main dependencies include:
 
-Download the required HKO temperature and EPD air-quality datasets from their official sources.
+- pandas
+- NumPy
+- Matplotlib
+- Seaborn
+- SciPy
+- Folium
+- pygam
+- Jupyter Notebook
 
-### Step 4. Configure the Data Path
+### Step 3. Obtain the Original Datasets
 
-Update the `base\_path` variable in the notebook to point to the directory containing the downloaded CSV files.
+The raw datasets are not included in this repository. Users should obtain the required data directly from the original official sources.
 
-The original notebook uses a Kaggle input directory. When running locally, replace that path with the appropriate local directory.
+**Hong Kong Observatory (HKO)**
 
-### Step 5. Run the Notebook
+Daily maximum temperature data:
 
-Open:
+https://data.weather.gov.hk/
+
+**Environmental Protection Department (EPD)**
+
+Air-quality monitoring data, including O₃, PM2.5, and NO₂:
+
+https://cd.epic.gov.hk/EPICDI/air/station/?lang=en
+
+The datasets are used for academic analysis. Please follow the original providers' data usage and attribution requirements.
+
+### Step 4. Configure the Data Directory
+
+After downloading the required CSV files:
+
+1. Create a local directory to store the downloaded datasets.
+2. Place the required CSV files in that directory.
+3. Open the project Jupyter Notebook.
+4. Locate the `base_path` variable in the data-loading section.
+5. Update `base_path` to the directory containing your downloaded datasets.
+6. Ensure that the CSV filenames match the filenames expected by the notebook.
+
+The local directory path may differ depending on your operating system.
+
+### Step 5. Run the Jupyter Notebook
+
+Open the following notebook:
 
 `cisc7204-class-f-team-01-code.ipynb`
 
-Run the notebook cells in order to reproduce the data processing, statistical analysis, and visualisations.
+Run the notebook cells sequentially from beginning to end.
 
-The exact input CSV filenames should follow the filenames expected by the notebook.
+The notebook covers:
+
+- Data loading and preprocessing.
+- Missing-value handling and data cleaning.
+- Exploratory data analysis.
+- Temperature and ozone correlation analysis.
+- Heatwave and normal-day comparisons.
+- Seasonal and lag correlation analysis.
+- Generalised Additive Model (GAM).
+- Statistical analysis and data visualisation.
+
+### Step 6. Check the Results
+
+After running the notebook, check that:
+
+- The datasets are loaded successfully.
+- Data preprocessing is completed without errors.
+- Statistical results are generated.
+- The visualisations are displayed correctly.
+- The results are consistent with the findings described in this README.
+
+The static visualisations are also provided in the `Project_Documents/` directory for reference.
+
+### Reproducibility Notes
+
+- Raw datasets are intentionally not uploaded to the repository.
+- Users must obtain the datasets independently from the official sources.
+- The `base_path` variable must be configured according to the local environment.
+- The notebook should be executed in the correct cell order.
+- Results may vary slightly depending on data versions, preprocessing environments, and software versions.
 
 ## 10. Team Members and Responsibilities
 
